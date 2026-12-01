@@ -1,0 +1,18 @@
+#set the request and limit memory more than we have available
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: memory-demo-3
+  namespace: memory-ex
+spec:
+  containers:
+  - name: memory-demo-ctr
+    image: polinux/stress
+    resources:
+      requests:
+        memory: "1000Gi"
+      limits:
+        memory: "1000Gi"
+    command: ["stress"]
+    args: ["--vm", "1", "--vm-bytes", "150M", "--vm-hang", "1"]

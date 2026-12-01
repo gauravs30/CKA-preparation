@@ -1,2 +1,0 @@
-Task Details
-Create a Docker Architecture Diagram using the tool, eraser.io 

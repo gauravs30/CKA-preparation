@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod
+  labels:
+    run: nginx-pod
+spec:
+  containers:
+    - name: nginx-pod
+      image: my-registry:5000/mynginx:v1
+      resources: {}
+  dnsPolicy: ClusterFirst
+  imagePullSecrets:
+    - name: nginx-secret
+  restartPolicy: Always

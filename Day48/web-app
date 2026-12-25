@@ -1,0 +1,64 @@
+# Create a namespace for our web application
+kubectl create namespace web-app
+
+# Create the web-service deployment and service
+cat <<EOF | kubectl apply -f -
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-service
+  namespace: web-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web-service
+  template:
+    metadata:
+      labels:
+        app: web-service
+    spec:
+      containers:
+      - name: web
+        image: nginx:stable-alpine
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: web-config
+          mountPath: /usr/share/nginx/html
+      volumes:
+      - name: web-config
+        configMap:
+          name: web-content
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-service
+  namespace: web-app
+spec:
+  ports:
+  - port: 80
+    targetPort: 80
+    protocol: TCP
+  selector:
+    app: web-service
+EOF
+
+# Create ConfigMap with sample content
+cat <<EOF | kubectl apply -f -
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-content
+  namespace: web-app
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <body>
+      <h1>Web Application Content</h1>
+      <p>This is the web front-end service.</p>
+    </body>
+    </html>
+EOF

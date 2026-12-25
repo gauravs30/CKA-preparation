@@ -1,0 +1,10 @@
+# retain-sc.yaml
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: retain-storage
+  labels:
+    tier: production
+provisioner: rancher.io/local-path
+reclaimPolicy: Retain              # Keep data after PVC deletion
+volumeBindingMode: WaitForFirstConsumer

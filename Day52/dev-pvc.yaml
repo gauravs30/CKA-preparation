@@ -1,0 +1,14 @@
+# dev-pvc.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dev-app-storage
+  labels:
+    environment: development
+spec:
+  accessModes:
+    - ReadWriteOnce
+  # Notice: No storageClassName specified - will use default
+  resources:
+    requests:
+      storage: 500Mi

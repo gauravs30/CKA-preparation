@@ -1,0 +1,22 @@
+# storage-pod.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: storage-pod
+spec:
+  containers:
+  - name: app
+    image: busybox:1.28
+    command: ["sh", "-c", "echo hello > /prod/file.txt && sleep 3600"]
+    volumeMounts:
+    - name: prod
+      mountPath: /prod
+    - name: dev
+      mountPath: /dev-data
+  volumes:
+  - name: prod
+    persistentVolumeClaim:
+      claimName: prod-app-storage
+  - name: dev
+    persistentVolumeClaim:
+      claimName: dev-app-storage

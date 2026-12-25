@@ -1,0 +1,14 @@
+# prod-pvc.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: prod-app-storage
+  labels:
+    environment: production
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: retain-storage
+  resources:
+    requests:
+      storage: 1Gi

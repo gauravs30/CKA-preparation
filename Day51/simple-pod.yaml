@@ -1,0 +1,10 @@
+# Create file: simple-pod.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: simple-pod
+  namespace: quota-demo
+spec:
+  containers:
+  - name: simple-container
+    image: nginx

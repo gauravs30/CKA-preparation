@@ -1,0 +1,26 @@
+# all-violations-pod.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: security-violations
+  namespace: restricted-ns
+spec:
+  hostNetwork: true                    # Violation 1: Host networking
+  hostPID: true                        # Violation 2: Host PID namespace
+  containers:
+  - name: insecure-app
+    image: nginx
+    securityContext:
+      privileged: true                 # Violation 3: Privileged container
+      runAsUser: 0                     # Violation 4: Running as root
+      allowPrivilegeEscalation: true   # Violation 5: Privilege escalation allowed
+      capabilities:
+        add: ["SYS_ADMIN", "NET_ADMIN"] # Violation 6: Adding dangerous capabilities
+    volumeMounts:
+    - name: host-root
+      mountPath: /host
+  volumes:
+  - name: host-root
+    hostPath:
+      path: /                          # Violation 7: Host path volume
+      type: Directory
